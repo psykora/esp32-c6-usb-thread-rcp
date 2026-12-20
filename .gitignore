@@ -1,0 +1,39 @@
+# ESP-IDF build output
+/build/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+
+# Generated firmware and checksum files
+/*.bin
+/*.elf
+/*.hex
+/*.map
+/*.uf2
+/*.img
+/*.sha*
+/*.md5
+/*.sum
+
+# Backups and editor artifacts
+/backup/
+*.bak
+*.old
+*.orig
+*~
+
+# Local secrets and configuration
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Caches and virtual environments
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
