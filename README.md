@@ -51,7 +51,15 @@ the reachable OTBR REST URL, typically `http://HOST:8081`. Keep it private.
 [OTBR integration](https://www.home-assistant.io/integrations/otbr/) ·
 [Matter](https://www.home-assistant.io/integrations/matter/)
 
-## Local firmware and recovery
+## Firmware builds and recovery
+
+GitHub Actions builds the firmware on pushes to `main` and on pull requests.
+You can also run **Build ESP32-C6 firmware** manually from the **Actions** tab.
+Download the `esp32c6-usb-rcp` artifact from a successful run. It contains the
+merged flash image and its SHA-256 checksum. After extracting it, run
+`sha256sum -c esp32c6-usb-rcp.sha256` from the extracted directory.
+
+### Build locally
 
 Based on Espressif's ESP-IDF v6.1.1 `examples/openthread/ot_rcp` (CC0),
 with native USB, 16 MiB flash, and explicit component dependencies in
@@ -63,6 +71,13 @@ only with matching C6 hardware. Install ESP-IDF with ESP32-C6 support.
 ```bash
 bash idf.sh build
 bash idf.sh merge-bin -o "$PWD/esp32c6-usb-rcp.bin"
+```
+
+### Flash and recover
+
+Set up the ESP-IDF environment and identify the board's serial port:
+
+```bash
 export IDF_TOOLS_PATH="${IDF_TOOLS_PATH:-$HOME/esp/tools}"
 source "${IDF_PATH:-$HOME/esp/esp-idf}/export.sh"
 ls -l /dev/serial/by-id/
@@ -92,9 +107,9 @@ python check_radio.py "$PORT"
 
 Keep `backup/original.bin` private; it is a full flash dump and
 could contain credentials. The radio test prints the unique EUI-64;
-redact that and USB serial numbers before sharing logs. Backups and
-generated firmware stay local. To replace the RCP with the previous firmware
-and data on this same board, use the environment and PORT above:
+redact that and USB serial numbers before sharing logs. To replace the RCP
+with the previous firmware and data on this same board, use the environment
+and PORT above:
 
 ```bash
 sha256sum -c backup/original.sha256 && esptool --chip esp32c6 -p "$PORT" write-flash 0 backup/original.bin
